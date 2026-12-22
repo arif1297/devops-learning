@@ -17,7 +17,7 @@ systemctl start mariadb
 systemctl enable mariadb
 
 mariadb -e "CREATE DATABASE wordpress;"
-mariadb -e "CREATE USER 'db_user'@'localhost' IDENTIFIED BY '1234';"
+mariadb -e "CREATE USER 'db_user'@'localhost' IDENTIFIED BY 'db_pw';"
 mariadb -e "GRANT ALL PRIVILEGES ON wordpress.* TO 'db_user'@'localhost';"
 
 wget https://wordpress.org/latest.tar.gz
@@ -28,7 +28,7 @@ cp wp-config-sample.php wp-config.php
 
 sed -i 's/database_name_here/wordpress/' wp-config.php
 sed -i 's/username_here/db_user/' wp-config.php
-sed -i 's/password_here/1234/' wp-config.php
+sed -i 's/password_here/db_pw/' wp-config.php
 
 chmod 640 wp-config.php
 chown root:apache wp-config.php
