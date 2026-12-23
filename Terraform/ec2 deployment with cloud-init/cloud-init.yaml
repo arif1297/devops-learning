@@ -1,0 +1,22 @@
+#cloud-config
+
+package_update: true
+
+packages:
+  - nginx
+
+runcmd:
+  - systemctl enable --now nginx
+  - |
+    cat > /usr/share/nginx/html/index.html <<'EOF'
+    <h1>Terraform Assignment 2 - EC2 and Cloud-Init</h1>
+
+    <h2>What Terraform Built</h2>
+    <p>Terraform provisioned an EC2 instance, VPC, public subnet, internet gateway, route table and security group.</p>
+
+    <h2>How Cloud-Init Configured It</h2>
+    <p>Cloud-init updated the package information, installed NGINX, enabled and started the service, and created this custom webpage.</p>
+    EOF
+
+
+  
